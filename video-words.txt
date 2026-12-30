@@ -1,0 +1,7 @@
+# Names and terms Whisper should spell right in recordings (the Videos tab). One a line; # starts a note.
+# Add the client's names, product names and technical words of the project. data/config.json "videoWords" overrides this file.
+Kafa
+Kafa AI
+Kafa Brain
+Neon
+Claude Watch

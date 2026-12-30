@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#e4ecf4">
+  <title>Claude Watch · sign in</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="theme.js"></script>
+  <script src="login.js" defer></script>
+</head>
+<body class="login-page">
+  <main class="login">
+    <img src="icon.svg" alt="" width="56" height="56">
+    <h1>Claude Watch</h1>
+    <p class="lead">This is your phone's way in. Type the 6-digit code that Claude Watch shows on your computer.</p>
+    <form id="form" autocomplete="off">
+      <input id="code" inputmode="numeric" pattern="[0-9 ]*" maxlength="7" placeholder="000 000" aria-label="The 6-digit code" autocomplete="one-time-code" autofocus>
+      <button type="submit" id="go">Open Claude Watch</button>
+    </form>
+    <p id="msg" class="msg" role="alert"></p>
+    <p class="hint">No code? On your computer, open Claude Watch, click the phone button at the top and press “New code”.</p>
+  </main>
+  <noscript><p class="banner">Claude Watch needs JavaScript.</p></noscript>
+</body>
+</html>

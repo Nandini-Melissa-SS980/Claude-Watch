@@ -1,0 +1,5 @@
+{
+ "//": "Copy this file to kafa-brain.json and put the team token in it (the admin gives it: KAFA_TOKEN from kafa-brain/.env on the server computer). kafa-brain.json is kept out of git because it holds the token; the team bundle (node bundle.js) carries the real one.",
+ "url": "http://192.168.15.40:4330/mcp?project=kafa-ai",
+ "token": ""
+}

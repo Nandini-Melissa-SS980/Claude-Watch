@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#e4ecf4">
+  <title>Claude Watch</title>
+  <link id="favicon" rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="app.webmanifest" crossorigin="use-credentials">
+  <link rel="stylesheet" href="style.css">
+  <script src="theme.js"></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <svg class="sprite" aria-hidden="true">
+    <symbol id="i-needs" viewBox="0 0 24 24"><path d="M12 3a6.5 6.5 0 0 0-6.5 6.5c0 5-2 6.5-2 6.5h17s-2-1.500-2-6.500A6.500 6.500 0 0 0 12 3ZM10 20a2.200 2.200 0 0 0 4 0"/></symbol>
+    <symbol id="i-working" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.600 5.600l2.900 2.900M15.500 15.500l2.900 2.900M5.600 18.400l2.900-2.900M15.500 8.500l2.900-2.900"/></symbol>
+    <symbol id="i-stuck" viewBox="0 0 24 24"><path d="M12 4 2.500 20h19L12 4ZM12 10v4.500M12 17.300v.2"/></symbol>
+    <symbol id="i-finished" viewBox="0 0 24 24"><path d="m5 12.500 4.500 4.500L19 7.500"/></symbol>
+    <symbol id="i-terminal" viewBox="0 0 24 24"><path d="M3 5h18v14H3zM7 10l2.500 2L7 14M12.500 14.500H16"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></symbol>
+    <symbol id="i-branch" viewBox="0 0 24 24"><path d="M7 8v8M17 8c0 4-10 3-10 8"/><circle cx="7" cy="5.500" r="2.500"/><circle cx="7" cy="18.500" r="2.500"/><circle cx="17" cy="5.500" r="2.500"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M12 3a6.500 6.500 0 0 0-6.500 6.500c0 5-2 6.500-2 6.500h17s-2-1.500-2-6.500A6.500 6.500 0 0 0 12 3ZM10 20a2.200 2.200 0 0 0 4 0"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M4 20h16"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-find" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4.200-4.200"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 20V5M6 11l6-6 6 6"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.900 4.900l1.400 1.400M17.700 17.700l1.400 1.400M2 12h2M20 12h2M4.900 19.100l1.400-1.400M17.700 6.300l1.400-1.400"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.500A8 8 0 0 1 9.500 4a8 8 0 1 0 10.500 10.500Z"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M5 4.500h14a2 2 0 0 1 2 2V14a2 2 0 0 1-2 2h-7.500L7 20v-4H5a2 2 0 0 1-2-2V6.500a2 2 0 0 1 2-2ZM8 8.700h8M8 11.900h5"/></symbol>
+    <symbol id="i-video" viewBox="0 0 24 24"><rect x="2.500" y="6" width="13" height="12" rx="2.500"/><path d="m15.500 10.500 6-3.500v10l-6-3.500"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4.500 4.500 0 0 0 6.400 0l3-3a4.500 4.500 0 0 0-6.400-6.400l-1 1M14 10a4.500 4.500 0 0 0-6.400 0l-3 3a4.500 4.500 0 0 0 6.400 6.400l1-1"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6.500" y="2.500" width="11" height="19" rx="2.500"/><path d="M10.500 18.500h3"/></symbol>
+  </svg>
+
+  <header class="top" id="top">
+    <div class="top-in">
+      <div class="brand">
+        <img src="icon.svg" alt="" width="40" height="40">
+        <div>
+          <h1>Claude Watch</h1>
+          <p id="summary">Looking for your sessions…</p>
+        </div>
+      </div>
+      <nav class="tabs" aria-label="Pages">
+        <button type="button" id="tab-now" aria-current="page">Now</button>
+        <button type="button" id="tab-report">Report</button>
+        <button type="button" id="tab-videos">Videos</button>
+        <button type="button" id="tab-chat">Chat</button>
+      </nav>
+      <div class="tools">
+        <select id="repo" aria-label="Show one repo"><option value="">All repos</option></select>
+        <label id="findbox" class="find"><svg><use href="#i-find"/></svg><input id="find" type="search" placeholder="Find a session" aria-label="Find a session. Press / to jump here" autocomplete="off"></label>
+        <button type="button" id="alerts" class="tool" aria-pressed="false"><svg><use href="#i-bell"/></svg><span>Alerts off</span></button>
+        <button type="button" id="phonebtn" class="tool round" aria-label="Your phone" title="Your phone" hidden><svg><use href="#i-phone"/></svg></button>
+        <button type="button" id="theme" class="tool round" aria-label="Switch to dark colours"><svg class="moon"><use href="#i-moon"/></svg><svg class="sun"><use href="#i-sun"/></svg></button>
+        <span id="live" class="live"><svg class="ring" viewBox="0 0 20 20"><circle class="track" cx="10" cy="10" r="7.500"/><circle class="fill" cx="10" cy="10" r="7.500"/></svg><span id="live-text">Live</span></span>
+      </div>
+    </div>
+  </header>
+
+  <p id="banner" class="banner" role="alert" hidden></p>
+
+  <main>
+    <section id="now" aria-label="Now">
+      <div id="usage" class="usage" role="group" aria-label="Claude usage" hidden></div>
+      <div id="board" class="board loading"></div>
+      <div id="extras" class="extras"></div>
+    </section>
+
+    <section id="report" aria-label="Report" hidden>
+      <div class="bar">
+        <div id="ranges" class="ranges" role="group" aria-label="Period"></div>
+        <a id="csv" class="tool" href="api/report.csv" download><svg><use href="#i-down"/></svg><span>Download CSV</span></a>
+      </div>
+      <p id="reading" class="reading" hidden></p>
+      <div id="tiles" class="tiles"></div>
+      <div class="card chart" id="chart">
+        <div class="chart-head">
+          <div><h2 id="chart-title">Working time by hour</h2><p id="chart-note"></p></div>
+          <div id="metrics" class="ranges small" role="group" aria-label="What the chart shows"></div>
+        </div>
+        <div id="plot" class="plot" role="img" aria-label="Chart"></div>
+      </div>
+      <div class="card"><table id="table"></table></div>
+      <button type="button" id="rows" class="more" hidden></button>
+      <div id="notes" class="notes"></div>
+    </section>
+
+    <section id="chat" aria-label="Chat" hidden>
+      <div class="cgrid">
+        <aside class="card clist">
+          <button type="button" id="c-new" class="tool cnew"><svg aria-hidden="true"><use href="#i-chat"/></svg><span>New chat</span></button>
+          <ul id="c-chats" class="cchats"></ul>
+        </aside>
+        <div class="card cmain">
+          <div id="c-who" class="cwho"></div>
+          <div id="c-log" class="clog" aria-live="polite"></div>
+          <div id="c-form" class="cform">
+            <textarea id="c-q" rows="2" maxlength="4000" placeholder="Ask the Kafa brain… (Enter sends, Shift+Enter makes a new line)" aria-label="Your question"></textarea>
+            <div class="cbtns">
+              <span id="c-count" class="ccount"></span>
+              <button type="button" id="c-stop" class="tool" hidden>Stop</button>
+              <button type="button" id="c-send" class="tool csend">Send</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="videos" aria-label="Videos" hidden>
+      <div class="vgrid">
+        <div class="card vadd">
+          <div class="vhead">
+            <h2>Add a video</h2>
+            <div id="vmode" class="ranges small" role="group" aria-label="Where the video comes from">
+              <button type="button" data-mode="file" aria-pressed="true"><svg aria-hidden="true"><use href="#i-upload"/></svg>Upload MP4</button>
+              <button type="button" data-mode="drive" aria-pressed="false"><svg aria-hidden="true"><use href="#i-link"/></svg>Google Drive link</button>
+            </div>
+          </div>
+
+          <div id="vfile-pane">
+            <label id="vdrop" class="vdrop" for="vfile">
+              <svg aria-hidden="true"><use href="#i-video"/></svg>
+              <strong>Drop an MP4 video here</strong>
+              <span>or <u>choose a file</u> from this computer</span>
+              <input id="vfile" type="file" accept="video/mp4,.mp4">
+            </label>
+            <div id="vpicked" class="vpicked" hidden>
+              <video id="vpreview" muted playsinline preload="metadata"></video>
+              <div class="vmeta">
+                <strong id="vname"></strong>
+                <span id="vinfo"></span>
+              </div>
+              <button type="button" id="vclear" class="close" aria-label="Remove this video"><svg><use href="#i-close"/></svg></button>
+            </div>
+          </div>
+
+          <div id="vdrive-pane" hidden>
+            <label class="vfield" for="vlink">
+              <span>Google Drive share link</span>
+              <input id="vlink" type="url" placeholder="Paste a link like drive.google.com/file/d/…/view" autocomplete="off" spellcheck="false">
+            </label>
+            <p id="vlink-note" class="vnote">In Drive: right click the video → Share → “Anyone with the link”, then Copy link.</p>
+          </div>
+
+          <p id="vsaved" class="vnote" hidden></p>
+          <p id="verror" class="verror" role="alert" hidden></p>
+          <div class="vgo">
+            <button type="button" id="vprocess" class="vbtn" disabled>Process video</button>
+          </div>
+        </div>
+
+        <div class="card vlist">
+          <div class="vhead"><h2>Videos</h2><span id="vcount" class="vcount"></span></div>
+          <ul id="vqueue"></ul>
+          <p id="vempty" class="vempty">No videos yet. Add one on the left.</p>
+          <p class="vnote">Each video is cut into pictures and its speech is written out on this computer. Then your own Claude Code reads every picture and makes one report. The pictures and the transcript go to Anthropic through Claude Code, like any Claude session; the sound stays here.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="foot"></footer>
+  <button type="button" id="totop" class="totop" aria-label="Back to top"><svg><use href="#i-up"/></svg></button>
+  <div id="toasts" class="toasts"></div>
+
+  <dialog id="session" aria-labelledby="s-title">
+    <div class="sheet">
+      <header>
+        <div id="s-state"></div>
+        <button type="button" id="s-close" class="close" aria-label="Close"><svg><use href="#i-close"/></svg></button>
+      </header>
+      <h2 id="s-title"></h2>
+      <div id="s-body"></div>
+    </div>
+  </dialog>
+  <dialog id="phone" aria-labelledby="p-title">
+    <div class="sheet">
+      <header>
+        <div id="p-state"></div>
+        <button type="button" id="p-close" class="close" aria-label="Close"><svg><use href="#i-close"/></svg></button>
+      </header>
+      <h2 id="p-title">Claude Watch on your phone</h2>
+      <div id="p-body"></div>
+    </div>
+  </dialog>
+  <dialog id="replyset" aria-labelledby="r-title">
+    <div class="sheet">
+      <header>
+        <div id="r-state"></div>
+        <button type="button" id="r-close" class="close" aria-label="Close"><svg><use href="#i-close"/></svg></button>
+      </header>
+      <h2 id="r-title">Reply settings</h2>
+      <div id="r-body"></div>
+    </div>
+  </dialog>
+  <dialog id="vreport" aria-labelledby="v-title">
+    <div class="sheet">
+      <header>
+        <div id="vtabs" class="ranges small" role="group" aria-label="What to show">
+          <button type="button" data-tab="md" aria-pressed="true">Report</button>
+          <button type="button" data-tab="txt" aria-pressed="false">Transcript</button>
+          <button type="button" data-tab="json" aria-pressed="false">Data (JSON)</button>
+          <button type="button" data-tab="mp4" aria-pressed="false">Recording</button>
+        </div>
+        <button type="button" id="v-close" class="close" aria-label="Close"><svg><use href="#i-close"/></svg></button>
+      </header>
+      <h2 id="v-title"></h2>
+      <div id="v-where" class="vwhere"></div>
+      <pre id="v-body" class="vtext"></pre>
+      <video id="v-player" class="vplayer" controls playsinline preload="metadata" hidden></video>
+    </div>
+  </dialog>
+  <dialog id="vsend" aria-labelledby="vs-title">
+    <div class="sheet">
+      <header>
+        <div class="vs-kicker">Review, then send to the Kafa brain</div>
+        <button type="button" id="vs-close" class="close" aria-label="Close"><svg><use href="#i-close"/></svg></button>
+      </header>
+      <h2 id="vs-title"></h2>
+      <div id="vs-body"></div>
+    </div>
+  </dialog>
+  <noscript><p class="banner">Claude Watch needs JavaScript.</p></noscript>
+</body>
+</html>

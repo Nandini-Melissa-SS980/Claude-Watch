@@ -1,0 +1,17 @@
+# Secrets: never commit or share these files.
+.env
+.env.*
+!.env.example
+
+# Private, made on each computer: session history, chats, videos, logs (never in git or the zip).
+data/
+
+# Built by `node bundle.js`; it holds the team token. Send it to the team, do not commit it.
+claude-watch.zip
+
+# Python cache from video-tools.py
+__pycache__/
+*.pyc
+
+# Holds the team token: kept out of git (the repo is not private). kafa-brain.example.json shows the shape.
+kafa-brain.json
