@@ -288,7 +288,7 @@ function draw(moved = false) {
   if (shown) drawAsk(data.sessions.find(s => s.id === shown));
 
   const total = data.sessions.filter(s => s.open).length;
-  const [line, rest] = ui.repo ? [many(mine.filter(s => s.open).length, 'open session'), ' in this repo'] : [`${many(total, 'session')} open`, ' on this computer'];
+  const [line, rest] = ui.repo ? [many(mine.filter(s => s.open).length, 'open session'), ' in this repo'] : [`${many(total, 'session')} open`, location.pathname.startsWith('/u/') ? ' on their computer' : ' on this computer'];
   if ($('summary').textContent !== line + rest) $('summary').replaceChildren(line, el('span', 'long', rest));
   const needs = data.sessions.filter(s => s.state === 'needs').length;
   document.title = needs ? `(${needs}) Claude Watch` : 'Claude Watch';
@@ -417,7 +417,7 @@ async function refresh() {
       clearTimeout(notice);
       notice = 0;
       $('banner').className = 'banner bad';
-      setText($('banner'), /^Refused/.test(e.message) ? e.message
+      setText($('banner'), /^(Refused|Can't reach)/.test(e.message) ? e.message
         : `Not connected${lastSeen ? `. These numbers are from ${clockTime(lastSeen)}` : ''}. Is Claude Watch still running? Start it again with ${data && data.windows === false ? 'start.sh' : 'start.bat'}.`);
       $('banner').hidden = false;
     }
@@ -1880,7 +1880,9 @@ $('kitem').onclick = e => { if (e.target === $('kitem')) $('kitem').close(); };
 $('kitem').addEventListener('close', () => { kafa.item++; });
 
 function openPage(name) {
-  const [first, part] = name.split('/'), page = PAGES.includes(first) ? first : 'now';
+  const [first, part] = name.split('/');
+  // On another user's page (remote-users.js) only Now and Report exist.
+  const page = PAGES.includes(first) && !(location.pathname.startsWith('/u/') && !['now', 'report'].includes(first)) ? first : 'now';
   const show = () => {
     for (const p of PAGES) {
       $(p).hidden = p !== page;
