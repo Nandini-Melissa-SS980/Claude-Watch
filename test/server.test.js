@@ -304,3 +304,31 @@ test('the Chat is only for this computer and our own page: list, read, ask, stop
   assert.equal((await go('/api/chat/ask', { ...PHONE, ...JSON_TYPE }, 'POST', '{"question":"x"}')).status, 405);
   assert.equal(did.length, 4, 'nothing refused reached the chat');
 });
+
+test('the Kafa Brain data: only this computer, only from our page, and a failure in plain words', async t => {
+  const did = [];
+  const kafa = {
+    section: async (name, o) => { did.push([name, o]); if (name === 'down') throw new Error('not reachable'); if (name === 'nope') throw Object.assign(new Error('There is no such section.'), { status: 400 }); return { rows: [], total: 0 }; },
+    item: async (kind, id) => ({ kind, id }), lines: async (call, after) => ({ call, after }),
+  };
+  const server = http.createServer(createHandler({ kafa }, { owner: done => done('me@example.com') }));
+  await new Promise(r => server.listen(0, HOST, r));
+  t.after(() => { server.closeAllConnections(); server.close(); });
+  const go = (url, headers = {}) => new Promise((resolve, reject) => {
+    http.get({ host: HOST, port: server.address().port, path: url, headers: { Host: `127.0.0.1:${PORT}`, ...headers } }, res => {
+      let s = '';
+      res.setEncoding('utf8').on('data', d => { s += d; }).on('end', () => resolve({ status: res.statusCode, body: s }));
+    }).on('error', reject);
+  });
+  assert.equal((await go('/api/kafa/section?name=team', PHONE)).status, 403);
+  assert.equal((await go('/api/kafa/section?name=team', { 'Sec-Fetch-Site': 'cross-site' })).status, 403);
+  assert.equal(did.length, 0, 'nothing refused reached the Kafa brain');
+  assert.deepEqual(JSON.parse((await go('/api/kafa/section?name=tickets&only=blocked&fresh=1')).body), { rows: [], total: 0 });
+  assert.deepEqual(did, [['tickets', { fresh: true, only: 'blocked' }]]);
+  assert.deepEqual(JSON.parse((await go('/api/kafa/item?kind=call&id=3')).body), { kind: 'call', id: '3' });
+  assert.deepEqual(JSON.parse((await go('/api/kafa/lines?call=3&after=200')).body), { call: '3', after: '200' });
+  const down = await go('/api/kafa/section?name=down');
+  assert.deepEqual([down.status, JSON.parse(down.body)], [502, { error: 'not reachable' }]);
+  assert.equal((await go('/api/kafa/section?name=nope')).status, 400);
+  assert.equal((await go('/api/kafa/other')).status, 404);
+});
